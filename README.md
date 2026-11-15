@@ -28,6 +28,8 @@ Completed entries are reserved atomically by `api/giveaway.js`. The private maxi
 - `GIVEAWAY_ADMIN_TOKEN`: a long random token for `/admin.html`.
 - `GIVEAWAY_FINGERPRINT_SALT`: a separate random value used to hash the device and IP identifiers recorded with each entry.
 
+The campaign starts with a limit of 15 entries if no valid limit has been saved. The admin dashboard accepts limits from 1 through 5,000; set the intended value before opening the giveaway.
+
 The admin page lists every answer and the Canva activation email, allows marking accounts as activated, changes the participant limit, resets only the current counter while preserving history, and exports CSV. Never expose server secrets in browser code.
 
 The dashboard and its CSV export load the 1,000 newest entries (`api/admin.js` limits the query to 1,000). If a campaign can exceed that size, raise the limit or add pagination before relying on the export as a complete archive.
