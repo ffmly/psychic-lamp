@@ -16,6 +16,8 @@ This static server previews the page and teaser only. It does not execute the Ve
 
 The vertical teaser is stored at `assets/Open_Day.mp4` and uses the original custom player with playback, seeking, mute, and fullscreen.
 
+Keep the `assets/` directory beside `index.html` when copying or deploying the page. The HTML, CSS, and JavaScript refer to the logo, Canva badge, paper background, and teaser video through relative `assets/` paths; omitting that directory leaves those visuals or the video unavailable.
+
 ## Registration and links
 
 The active **Our Page** link opens the club's Instagram profile. Registration is currently described as taking place on-site at Open Day; the **Registration at Open Day** button is disabled. Update the page copy and button behavior in `index.html` if the registration process changes.
