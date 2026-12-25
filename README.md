@@ -44,6 +44,8 @@ Before sharing the page for an event, check the deployed registration copy and I
 
 Open the deployed dashboard at `/admin.html` and paste the server-only `GIVEAWAY_ADMIN_TOKEN`. The counter-reset action keeps participation history and starts a new cycle. The red delete action removes giveaway test entries and leftover guard records after a typed confirmation.
 
+The dashboard clears the token field after a successful login and keeps the token only in the current page session. Refreshing or closing the page requires entering it again; the **Logout** button clears it immediately.
+
 If the dashboard reports an incorrect admin token, check that its Vercel value matches the token entered in the browser; the admin API returns HTTP 401 for a missing or mismatched token. An HTTP 500 from the admin API indicates a server-side failure and needs a check of the function logs and Firebase configuration.
 
 Every submission is accepted even when the same email, browser, or network was used before. Only the participant limit and the basic bot checks (honeypot and minimum answering time) can stop an entry.
