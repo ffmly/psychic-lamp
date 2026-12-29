@@ -36,6 +36,8 @@ The admin page lists every answer and the Canva activation email, allows marking
 
 The dashboard and its CSV export load the 1,000 newest entries (`api/admin.js` limits the query to 1,000). If a campaign can exceed that size, raise the limit or add pagination before relying on the export as a complete archive.
 
+The downloaded CSV includes participant names, Canva email addresses, and quiz answers. Store exported copies privately and share them only with people handling the giveaway.
+
 `firestore.rules` denies every direct client read/write. The landing page talks only to the Vercel server functions, whose Firebase Admin SDK access is not affected by client Security Rules.
 
 After deployment, open `/api/giveaway` on the deployed domain to check the public API. A healthy response is JSON containing a boolean `soldOut` field. This GET request reads campaign state and does not reserve an entry; a server error indicates the function or Firebase configuration needs attention.
